@@ -1,0 +1,52 @@
+{
+    "manifest_version": 2,
+    "name": "indexed pages Mozilla Firefox",
+    "description": "Quickly open Google indexed pages for any domain.",
+    "version": "3.1.1",
+    "permissions": [
+        "contextMenus",
+        "tabs",
+        "activeTab",
+        "storage",
+        "<all_urls>",
+        "https://docs.google.com/spreadsheets/*"
+    ],
+    "background": {
+        "scripts": [
+            "background.js"
+        ],
+        "persistent": false
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content_domain.js"
+            ],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": [
+                "*://www.google.com/search*"
+            ],
+            "js": [
+                "content_google.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "16": "favicon.png",
+        "32": "favicon.png",
+        "48": "favicon.png",
+        "128": "favicon.png"
+    },
+    "applications": {
+        "gecko": {
+            "id": "indexed-pages@yourdomain.local",
+            "strict_min_version": "109.0"
+        }
+    }
+}
